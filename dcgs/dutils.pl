@@ -1,4 +1,4 @@
-:- module(utils, [lines//1, eol//0, eos/2, number//1, numberC//1]).
+:- module(dutils, [lines//1, eol//0, eos/2, number//1, numberC//1]).
 
 :- use_module(library(clpz)).
 :- use_module(library(dcgs)).
@@ -14,6 +14,8 @@ line([L|Ls]) --> [L], line(Ls).
 
 eol --> ("\r\n"; "\n"; call(eos)).
 eos([], []).
+eos("\n", []).
+eos("\r\n", []).
 
 %% Parses a number
 number(X) --> number([], X).
