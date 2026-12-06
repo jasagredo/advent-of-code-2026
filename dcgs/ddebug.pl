@@ -2,6 +2,7 @@
 
 :- use_module(library(format)).
 :- use_module(library(dcgs)).
+:- use_module(library(clpz)).
 :- use_module(library(lists)).
 
 :- meta_predicate(@(2, ?, ?)).
@@ -31,6 +32,11 @@
     list_prefix_of_length(N, Out, Out1),
     portray_clause(dcg:exit(G_0, Out1)).
 
-list_prefix_of_length(N, A, B) :-
+list_prefix_of_length(N, A, C) :-
     length(B, N),
-    append(B, _, A).
+    append(B, _, A),
+    append(B, "…", C).
+% if there are not enough input tokens return all the input.
+list_prefix_of_length(N, A, A) :-
+    length(A, M),
+    M #< N.
